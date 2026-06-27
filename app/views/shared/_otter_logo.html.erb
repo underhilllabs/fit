@@ -1,0 +1,53 @@
+<%#
+  Fitly mascot: a friendly otter in an athletic sweatband.
+  Flat inline SVG so it stays crisp at any size and ships with no extra request.
+%>
+<svg class="otter-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"
+     role="img" aria-label="Fitly otter mascot">
+  <defs>
+    <clipPath id="otter-head">
+      <ellipse cx="24" cy="27" rx="15" ry="14" />
+    </clipPath>
+  </defs>
+
+  <!-- ears -->
+  <circle cx="13" cy="15" r="5" fill="#9a6a43" />
+  <circle cx="35" cy="15" r="5" fill="#9a6a43" />
+  <circle cx="13" cy="15" r="2.3" fill="#6f4a2d" />
+  <circle cx="35" cy="15" r="2.3" fill="#6f4a2d" />
+
+  <!-- head -->
+  <ellipse cx="24" cy="27" rx="15" ry="14" fill="#a9744b" />
+
+  <!-- sweatband, hugged to the head outline -->
+  <g clip-path="url(#otter-head)">
+    <rect x="6" y="15" width="36" height="7" fill="#2563eb" />
+    <rect x="6" y="18.1" width="36" height="1.5" fill="#7cb0ff" />
+  </g>
+
+  <!-- muzzle / cream patch -->
+  <ellipse cx="24" cy="32" rx="9.5" ry="7.5" fill="#f3e2cd" />
+
+  <!-- cheek blush -->
+  <circle cx="14.8" cy="31.5" r="2.3" fill="#e79c7e" opacity="0.55" />
+  <circle cx="33.2" cy="31.5" r="2.3" fill="#e79c7e" opacity="0.55" />
+
+  <!-- whiskers -->
+  <g stroke="#caa985" stroke-width="0.8" stroke-linecap="round" opacity="0.8">
+    <path d="M9 30h5" />
+    <path d="M9.7 33h4.3" />
+    <path d="M39 30h-5" />
+    <path d="M38.3 33h-4.3" />
+  </g>
+
+  <!-- eyes -->
+  <circle cx="18.6" cy="26" r="2.8" fill="#3a2719" />
+  <circle cx="29.4" cy="26" r="2.8" fill="#3a2719" />
+  <circle cx="19.5" cy="25.1" r="0.9" fill="#ffffff" />
+  <circle cx="30.3" cy="25.1" r="0.9" fill="#ffffff" />
+
+  <!-- nose + smile -->
+  <ellipse cx="24" cy="29" rx="2.3" ry="1.7" fill="#5b3a25" />
+  <path d="M24 30.7v1.1M24 31.8c-1.1 0-2-.6-2.3-1.4M24 31.8c1.1 0 2-.6 2.3-1.4"
+        stroke="#5b3a25" stroke-width="0.9" stroke-linecap="round" fill="none" />
+</svg>

@@ -22,7 +22,10 @@
   <body>
     <% if authenticated? %>
       <header class="app-header">
-        <%= link_to "🏃 Fitly", root_path, class: "app-header__brand" %>
+        <%= link_to root_path, class: "app-header__brand" do %>
+          <%= render "shared/otter_logo" %>
+          <span>Fitly</span>
+        <% end %>
         <nav class="app-header__nav">
           <%= link_to "Calendar", root_path, class: "app-header__link" %>
           <%= link_to "Activity Types", activity_types_path, class: "app-header__link" %>

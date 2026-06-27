@@ -42,8 +42,16 @@ a:hover { text-decoration: underline; }
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
-.app-header__brand { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+.app-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+}
 .app-header__brand:hover { text-decoration: none; }
+.otter-logo { width: 32px; height: 32px; display: block; }
 .app-header__nav { display: flex; align-items: center; gap: 0.5rem; }
 .app-header__link { color: var(--muted); padding: 0.4rem 0.6rem; border-radius: 8px; }
 .app-header__link:hover { color: var(--text); background: var(--bg); text-decoration: none; }
