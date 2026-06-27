@@ -1,5 +1,7 @@
 # Fitly
 
+<img width="1486" height="915" alt="image" src="https://github.com/user-attachments/assets/ab66defd-52c1-452f-aa05-b83225d7057d" />
+
 A modern Rails app for tracking fitness activities — weight lifting, running,
 cycling, swimming, walks — on weekly and monthly calendars with configurable,
 color-coded blocks per activity type.
