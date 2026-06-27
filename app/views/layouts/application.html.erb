@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) ? "#{content_for(:title)} · Fitly" : "Fitly" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :application, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% if authenticated? %>
+      <header class="app-header">
+        <%= link_to "🏃 Fitly", root_path, class: "app-header__brand" %>
+        <nav class="app-header__nav">
+          <%= link_to "Calendar", root_path, class: "app-header__link" %>
+          <%= link_to "Activity Types", activity_types_path, class: "app-header__link" %>
+          <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost" %>
+        </nav>
+      </header>
+    <% end %>
+
+    <main class="app-main">
+      <div class="flash">
+        <% flash.each do |type, message| %>
+          <div class="flash__message flash__message--<%= type %>"><%= message %></div>
+        <% end %>
+      </div>
+
+      <%= yield %>
+    </main>
+
+    <%# Forms (new/edit activity) load into this frame to appear as a modal dialog. %>
+    <%= turbo_frame_tag "modal" %>
+  </body>
+</html>

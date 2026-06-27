@@ -1,0 +1,15 @@
+<div class="<%= cell_classes %>">
+  <div class="calendar-day__header">
+    <span class="calendar-day__number"><%= @day.day %></span>
+    <%= link_to "+", new_activity_path(performed_on: @day.iso8601),
+          class: "calendar-day__add",
+          title: "Log an activity on #{@day.strftime('%b %-d')}",
+          data: { turbo_frame: "modal" } %>
+  </div>
+
+  <div class="calendar-day__activities">
+    <% activities.each do |activity| %>
+      <%= render ActivityChipComponent.new(activity: activity) %>
+    <% end %>
+  </div>
+</div>

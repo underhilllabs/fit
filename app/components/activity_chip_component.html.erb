@@ -1,0 +1,8 @@
+<%= link_to edit_activity_path(@activity),
+      class: "activity-chip",
+      style: "background-color: #{@type.color}; color: #{text_color};",
+      title: tooltip,
+      data: { turbo_frame: "modal" } do %>
+  <span class="activity-chip__icon"><%= @type.icon.presence || "•" %></span>
+  <span class="activity-chip__label"><%= @type.name %></span>
+<% end %>

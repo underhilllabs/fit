@@ -1,0 +1,48 @@
+<div class="form-card" data-controller="color-picker">
+  <%= form_with model: @activity_type do |form| %>
+    <% if @activity_type.errors.any? %>
+      <ul class="form-errors">
+        <% @activity_type.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="field">
+      <%= form.label :name %>
+      <%= form.text_field :name, required: true, autofocus: true,
+            data: { color_picker_target: "name", action: "input->color-picker#preview" } %>
+    </div>
+
+    <div class="field">
+      <%= form.label :icon, "Icon (emoji, optional)" %>
+      <%= form.text_field :icon, placeholder: "🏃",
+            data: { color_picker_target: "icon", action: "input->color-picker#preview" } %>
+    </div>
+
+    <div class="field">
+      <%= form.label :color %>
+      <div class="field-inline">
+        <%= form.color_field :color,
+              data: { color_picker_target: "color", action: "input->color-picker#preview" } %>
+        <%= form.text_field :color, value: @activity_type.color, class: "color-hex", id: "activity_type_color_hex",
+              "aria-label": "Hex color",
+              data: { color_picker_target: "hex", action: "input->color-picker#syncFromHex" } %>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="field-label">Preview</span>
+      <span class="activity-chip" data-color-picker-target="preview"
+            style="background-color: <%= @activity_type.color %>;">
+        <span class="activity-chip__icon" data-color-picker-target="previewIcon"><%= @activity_type.icon.presence || "•" %></span>
+        <span class="activity-chip__label" data-color-picker-target="previewLabel"><%= @activity_type.name.presence || "Activity" %></span>
+      </span>
+    </div>
+
+    <div class="modal__actions">
+      <%= link_to "Cancel", activity_types_path, class: "btn btn-ghost" %>
+      <%= form.submit class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,9 @@
+<% content_for :title, "Calendar" %>
+
+<div class="page-heading">
+  <h1>Your activity calendar</h1>
+  <%= link_to "Log activity", new_activity_path(performed_on: Date.current.iso8601),
+        class: "btn btn-primary", data: { turbo_frame: "modal" } %>
+</div>
+
+<%= render "calendars/grid", calendar: @calendar %>

@@ -1,0 +1,28 @@
+<div class="calendar">
+  <div class="calendar__toolbar">
+    <div class="calendar__nav">
+      <%= link_to "‹", previous_path, class: "btn btn-ghost", "aria-label": "Previous" %>
+      <%= link_to "Today", today_path, class: "btn btn-ghost" %>
+      <%= link_to "›", next_path, class: "btn btn-ghost", "aria-label": "Next" %>
+    </div>
+
+    <h2 class="calendar__title"><%= title %></h2>
+
+    <div class="calendar__views">
+      <%= link_to "Month", month_path, class: "btn btn-toggle #{'is-active' if month?}" %>
+      <%= link_to "Week", week_path, class: "btn btn-toggle #{'is-active' if week?}" %>
+    </div>
+  </div>
+
+  <div class="<%= grid_classes %>">
+    <% day_names.each do |name| %>
+      <div class="calendar-grid__dayname"><%= name %></div>
+    <% end %>
+
+    <% weeks.each do |week| %>
+      <% week.each do |day| %>
+        <%= render Calendar::DayComponent.new(calendar: @calendar, day: day) %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

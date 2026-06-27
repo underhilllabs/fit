@@ -1,0 +1,24 @@
+<% content_for :title, "Activity Types" %>
+
+<div class="page-heading">
+  <h1>Activity types</h1>
+  <%= link_to "New type", new_activity_type_path, class: "btn btn-primary" %>
+</div>
+
+<p class="muted">Configure the color-coded blocks that appear on your calendar.</p>
+
+<ul class="type-list">
+  <% @activity_types.each do |type| %>
+    <li class="type-list__item">
+      <span class="type-swatch" style="background-color: <%= type.color %>;"></span>
+      <span class="type-list__icon"><%= type.icon.presence %></span>
+      <span class="type-list__name"><%= type.name %></span>
+      <span class="type-list__color muted"><%= type.color %></span>
+      <span class="type-list__actions">
+        <%= link_to "Edit", edit_activity_type_path(type), class: "btn btn-ghost btn-sm" %>
+        <%= button_to "Delete", activity_type_path(type), method: :delete, class: "btn btn-danger btn-sm",
+              form: { data: { turbo_confirm: "Delete #{type.name}? This also removes its logged activities." } } %>
+      </span>
+    </li>
+  <% end %>
+</ul>

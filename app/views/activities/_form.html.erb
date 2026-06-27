@@ -1,0 +1,65 @@
+<%= turbo_frame_tag "modal" do %>
+  <div class="modal" data-controller="dialog" data-action="click->dialog#closeBackground keydown.esc@window->dialog#close">
+    <div class="modal__dialog">
+      <div class="modal__header">
+        <h2><%= heading %></h2>
+        <button type="button" class="modal__close" data-action="dialog#close" aria-label="Close">×</button>
+      </div>
+
+      <%= form_with model: @activity, url: url do |form| %>
+        <%= hidden_field_tag :view, params[:view].presence || "month" %>
+        <%= hidden_field_tag :date, params[:date].presence || @activity.performed_on&.iso8601 %>
+
+        <% if @activity.errors.any? %>
+          <ul class="form-errors">
+            <% @activity.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        <% end %>
+
+        <div class="field">
+          <%= form.label :activity_type_id, "Activity" %>
+          <%= form.collection_select :activity_type_id, Current.user.activity_types, :id, :name,
+                { prompt: "Choose an activity" }, required: true %>
+        </div>
+
+        <div class="field">
+          <%= form.label :performed_on, "Date" %>
+          <%= form.date_field :performed_on, required: true %>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <%= form.label :duration_minutes, "Duration (min)" %>
+            <%= form.number_field :duration_minutes, min: 1, step: 1, placeholder: "e.g. 45" %>
+          </div>
+
+          <div class="field">
+            <%= form.label :distance, "Distance" %>
+            <div class="field-inline">
+              <%= form.number_field :distance, min: 0, step: 0.01, placeholder: "e.g. 5.0" %>
+              <%= form.select :distance_unit, Activity::DISTANCE_UNITS, {}, class: "field-unit" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <%= form.label :notes %>
+          <%= form.text_area :notes, rows: 3, placeholder: "Optional notes" %>
+        </div>
+
+        <div class="modal__actions">
+          <% if @activity.persisted? %>
+            <%= button_to "Delete", activity_path(@activity, view: params[:view], date: params[:date]),
+                  method: :delete, class: "btn btn-danger",
+                  form: { data: { turbo_confirm: "Delete this activity?" } } %>
+          <% end %>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost" data-action="dialog#close">Cancel</button>
+          <%= form.submit @activity.persisted? ? "Save changes" : "Log activity", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>
