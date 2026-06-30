@@ -20,8 +20,24 @@ RSpec.describe "Activity logging", type: :system, js: true do
 
     # Turbo Stream swaps the calendar; the chip appears without a full reload.
     expect(page).to have_css(".activity-chip", text: "Running")
+    # ...and the Recent activity panel updates in place, too.
+    expect(page).to have_css("#recent-activity .activity-row__name", text: "Running")
     expect(page).not_to have_css(".modal")
     expect(user.activities.count).to eq(1)
+  end
+
+  it "shows recent activities and links to the full Activities page" do
+    type = user.activity_types.find_by(name: "Cycling")
+    create(:activity, user: user, activity_type: type, performed_on: Date.current, duration_minutes: 75)
+    sign_in_as(user)
+
+    within "#recent-activity" do
+      expect(page).to have_css(".activity-row__name", text: "Cycling")
+      click_link "View all"
+    end
+
+    expect(page).to have_current_path(activities_path)
+    expect(page).to have_css("#activities-list .activity-row__name", text: "Cycling")
   end
 
   it "navigates between month and week views within the Turbo Frame" do

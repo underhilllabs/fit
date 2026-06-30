@@ -1,6 +1,10 @@
 class ActivitiesController < ApplicationController
   before_action :set_activity, only: %i[ edit update destroy ]
 
+  def index
+    @activities = Current.user.activities.includes(:activity_type).recent_first
+  end
+
   def new
     @activity = Current.user.activities.new(performed_on: parsed_performed_on)
   end
@@ -9,7 +13,7 @@ class ActivitiesController < ApplicationController
     @activity = Current.user.activities.new(activity_params)
 
     if @activity.save
-      respond_with_calendar notice: "Activity logged."
+      respond_with_streams notice: "Activity logged."
     else
       render :new, status: :unprocessable_entity
     end
@@ -20,7 +24,7 @@ class ActivitiesController < ApplicationController
 
   def update
     if @activity.update(activity_params)
-      respond_with_calendar notice: "Activity updated."
+      respond_with_streams notice: "Activity updated."
     else
       render :edit, status: :unprocessable_entity
     end
@@ -28,7 +32,7 @@ class ActivitiesController < ApplicationController
 
   def destroy
     @activity.destroy
-    respond_with_calendar notice: "Activity removed."
+    respond_with_streams notice: "Activity removed."
   end
 
   private
@@ -58,11 +62,24 @@ class ActivitiesController < ApplicationController
       @activity&.performed_on || Date.current
     end
 
-    def respond_with_calendar(notice:)
+    def recent_activities
+      Current.user.activities.includes(:activity_type).recent_first.limit(8)
+    end
+
+    def all_activities
+      Current.user.activities.includes(:activity_type).recent_first
+    end
+
+    # Refresh every region that can show activities. Turbo no-ops on targets that
+    # aren't on the current page, so this one response works from the calendar
+    # dashboard or the Activities index.
+    def respond_with_streams(notice:)
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: [
             turbo_stream.replace("calendar", partial: "calendars/grid", locals: { calendar: calendar }),
+            turbo_stream.replace("recent-activity", partial: "calendars/recent", locals: { recent_activities: recent_activities }),
+            turbo_stream.replace("activities-list", partial: "activities/list", locals: { activities: all_activities }),
             turbo_stream.update("modal", "")
           ]
         end

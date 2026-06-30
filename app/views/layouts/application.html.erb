@@ -28,6 +28,7 @@
         <% end %>
         <nav class="app-header__nav">
           <%= link_to "Calendar", root_path, class: "app-header__link" %>
+          <%= link_to "Activities", activities_path, class: "app-header__link" %>
           <%= link_to "Activity Types", activity_types_path, class: "app-header__link" %>
           <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-ghost" %>
         </nav>

@@ -6,4 +6,11 @@
         class: "btn btn-primary", data: { turbo_frame: "modal" } %>
 </div>
 
-<%= render "calendars/grid", calendar: @calendar %>
+<div class="dashboard">
+  <div class="dashboard__main">
+    <%= render "calendars/grid", calendar: @calendar %>
+  </div>
+  <aside class="dashboard__side">
+    <%= render "calendars/recent", recent_activities: @recent_activities %>
+  </aside>
+</div>

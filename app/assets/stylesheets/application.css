@@ -231,6 +231,80 @@ input[type="color"] { width: 48px; height: 40px; padding: 2px; cursor: pointer; 
 .calendar-day__add:hover { background: var(--surface); color: var(--primary); text-decoration: none; }
 .calendar-day__activities { display: flex; flex-direction: column; gap: 0.2rem; }
 
+/* ---- Dashboard layout (calendar + recent panel) ---- */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .dashboard { grid-template-columns: 1fr; }
+}
+
+/* ---- Recent panel + activity lists ---- */
+.recent {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+.recent__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.recent__title { font-size: 1rem; }
+.recent__all { font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+
+.activity-list { display: flex; flex-direction: column; }
+
+.activity-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.4rem;
+  border-radius: 8px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+.activity-row:last-child { border-bottom: none; }
+.activity-row:hover { background: var(--bg); text-decoration: none; }
+.activity-row__dot {
+  flex: none;
+  width: 1.65rem; height: 1.65rem;
+  border-radius: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+}
+.activity-row__body { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.activity-row__name { font-weight: 600; font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.activity-row__meta { font-size: 0.78rem; color: var(--muted); }
+.activity-row__date { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+/* Full Activities page: constrain the list width for readability. */
+#activities-list .activity-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.4rem 0.75rem;
+  max-width: 640px;
+}
+
+.activity-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+.activity-empty__mascot svg { width: 48px; height: 48px; }
+.activity-empty__text { color: var(--muted); font-size: 0.875rem; margin: 0; }
+
 /* ---- Activity chip ---- */
 .activity-chip {
   display: inline-flex;

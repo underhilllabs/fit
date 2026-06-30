@@ -1,0 +1,16 @@
+<section id="recent-activity" class="recent">
+  <div class="recent__header">
+    <h2 class="recent__title">Recent activity</h2>
+    <%= link_to "View all →", activities_path, class: "recent__all" %>
+  </div>
+
+  <% if recent_activities.any? %>
+    <div class="activity-list">
+      <% recent_activities.each do |activity| %>
+        <%= render ActivityRowComponent.new(activity: activity) %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "activities/empty" %>
+  <% end %>
+</section>

@@ -1,0 +1,12 @@
+<%= link_to edit_activity_path(@activity), class: "activity-row", data: { turbo_frame: "modal" } do %>
+  <span class="activity-row__dot" style="background-color: <%= @type.color %>;">
+    <%= @type.icon.presence %>
+  </span>
+  <span class="activity-row__body">
+    <span class="activity-row__name"><%= @type.name %></span>
+    <% if meta.present? %>
+      <span class="activity-row__meta"><%= meta %></span>
+    <% end %>
+  </span>
+  <time class="activity-row__date"><%= date_label %></time>
+<% end %>

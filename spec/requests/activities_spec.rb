@@ -12,6 +12,17 @@ RSpec.describe "Activities", type: :request do
   describe "when signed in" do
     before { sign_in(user) }
 
+    it "lists only the user's activities, newest first" do
+      create(:activity, user: user, activity_type: type, performed_on: Date.new(2026, 6, 1))
+      create(:activity, user: user, activity_type: type, performed_on: Date.new(2026, 6, 20))
+      other = create(:activity) # another user's activity
+
+      get activities_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body.index("Jun 20, 2026")).to be < response.body.index("Jun 1, 2026")
+      expect(response.body).not_to include(other.activity_type.name)
+    end
+
     it "logs an activity and re-renders the calendar via Turbo Stream" do
       expect {
         post activities_path, params: {
@@ -22,6 +33,8 @@ RSpec.describe "Activities", type: :request do
 
       expect(response.media_type).to eq("text/vnd.turbo-stream.html")
       expect(response.body).to include("turbo-stream action=\"replace\" target=\"calendar\"")
+      expect(response.body).to include("turbo-stream action=\"replace\" target=\"recent-activity\"")
+      expect(response.body).to include("turbo-stream action=\"replace\" target=\"activities-list\"")
       expect(response.body).to include("turbo-stream action=\"update\" target=\"modal\"")
     end
 

@@ -7,16 +7,7 @@ class ActivityChipComponent < ViewComponent::Base
   end
 
   def tooltip
-    [ @type.name, duration, distance ].compact.join(" · ")
-  end
-
-  def duration
-    "#{@activity.duration_minutes} min" if @activity.duration_minutes.present?
-  end
-
-  def distance
-    return if @activity.distance.blank?
-    "#{@activity.distance.to_s.sub(/\.0+\z/, "")} #{@activity.distance_unit}"
+    [ @type.name, @activity.formatted_duration, @activity.formatted_distance ].compact.join(" · ")
   end
 
   # Pick black/white text for legible contrast against the chip color.

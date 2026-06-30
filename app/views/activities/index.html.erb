@@ -1,0 +1,9 @@
+<% content_for :title, "Activities" %>
+
+<div class="page-heading">
+  <h1>All activities</h1>
+  <%= link_to "Log activity", new_activity_path(performed_on: Date.current.iso8601),
+        class: "btn btn-primary", data: { turbo_frame: "modal" } %>
+</div>
+
+<%= render "activities/list", activities: @activities %>

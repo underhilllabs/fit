@@ -13,6 +13,16 @@ class Activity < ApplicationRecord
   validate :activity_type_belongs_to_user
 
   scope :performed_between, ->(range) { where(performed_on: range) }
+  scope :recent_first, -> { order(performed_on: :desc, created_at: :desc) }
+
+  def formatted_duration
+    "#{duration_minutes} min" if duration_minutes.present?
+  end
+
+  def formatted_distance
+    return if distance.blank?
+    "#{distance.to_s.sub(/\.0+\z/, "")} #{distance_unit}"
+  end
 
   private
     def activity_type_belongs_to_user

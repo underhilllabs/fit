@@ -1,0 +1,11 @@
+<div id="activities-list">
+  <% if activities.any? %>
+    <div class="activity-list">
+      <% activities.each do |activity| %>
+        <%= render ActivityRowComponent.new(activity: activity) %>
+      <% end %>
+    </div>
+  <% else %>
+    <%= render "activities/empty" %>
+  <% end %>
+</div>
