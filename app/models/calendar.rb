@@ -31,6 +31,21 @@ class Calendar
 
   def today?(day) = day == Date.current
 
+  def week_minutes(week)
+    week.sum { |day| activities_on(day).sum { |a| a.duration_minutes.to_i } }
+  end
+
+  # Red/amber/green status for a week's total exercise minutes vs. the
+  # user's goals, or nil for weeks that haven't started yet.
+  def week_status(week)
+    return nil if week.first > Date.current
+
+    total = week_minutes(week)
+    return "green" if total >= user.weekly_minutes_goal
+    return "amber" if total >= user.weekly_minutes_minimum
+    "red"
+  end
+
   def title
     month? ? date.strftime("%B %Y") : "Week of #{start_date.strftime("%b %-d, %Y")}"
   end

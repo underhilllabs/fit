@@ -1,4 +1,4 @@
-<div class="<%= cell_classes %>">
+<div class="<%= cell_classes %>" title="<%= week_title %>">
   <div class="calendar-day__header">
     <span class="calendar-day__number"><%= @day.day %></span>
     <%= link_to "+", new_activity_path(performed_on: @day.iso8601),

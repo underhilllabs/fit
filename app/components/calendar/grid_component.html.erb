@@ -21,7 +21,7 @@
 
     <% weeks.each do |week| %>
       <% week.each do |day| %>
-        <%= render Calendar::DayComponent.new(calendar: @calendar, day: day) %>
+        <%= render Calendar::DayComponent.new(calendar: @calendar, day: day, week: week) %>
       <% end %>
     <% end %>
   </div>

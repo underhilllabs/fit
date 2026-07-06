@@ -1,0 +1,30 @@
+<% content_for :title, "Settings" %>
+
+<div class="auth-card">
+  <h1>Weekly exercise goal</h1>
+  <p class="auth-alt">Used to shade weeks on your calendar red, amber, or green.</p>
+
+  <%= form_with model: @user, url: settings_path do |form| %>
+    <% if @user.errors.any? %>
+      <ul class="form-errors">
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <div class="field-row">
+      <div class="field">
+        <%= form.label :weekly_minutes_minimum, "Amber minimum (min/week)" %>
+        <%= form.number_field :weekly_minutes_minimum, min: 1, step: 1 %>
+      </div>
+
+      <div class="field">
+        <%= form.label :weekly_minutes_goal, "Green goal (min/week)" %>
+        <%= form.number_field :weekly_minutes_goal, min: 1, step: 1 %>
+      </div>
+    </div>
+
+    <%= form.submit "Save settings", class: "btn btn-primary" %>
+  <% end %>
+</div>

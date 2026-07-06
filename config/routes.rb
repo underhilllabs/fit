@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resource :session
   resource :registration, only: %i[ new create ]
   resources :passwords, param: :token
+  resource :settings, only: %i[ edit update ]
 
   # Calendar overview (month/week via query params).
   resource :calendar, only: :show
