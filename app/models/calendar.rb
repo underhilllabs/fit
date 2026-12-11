@@ -31,8 +31,12 @@ class Calendar
 
   def today?(day) = day == Date.current
 
+  # Total minutes for the week, skipping activity types (e.g. Sauna) that
+  # are excluded from the weekly goal.
   def week_minutes(week)
-    week.sum { |day| activities_on(day).sum { |a| a.duration_minutes.to_i } }
+    week.sum do |day|
+      activities_on(day).select { |a| a.activity_type.counts_toward_goal? }.sum { |a| a.duration_minutes.to_i }
+    end
   end
 
   # Red/amber/green status for a week's total exercise minutes vs. the

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_07_06_161505) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_11_160000) do
   create_table "activities", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "activity_type_id", null: false
@@ -33,6 +33,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_06_161505) do
     t.string "icon"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "counts_toward_goal", default: true, null: false
     t.index ["user_id", "name"], name: "index_activity_types_on_user_id_and_name", unique: true
     t.index ["user_id"], name: "index_activity_types_on_user_id"
   end

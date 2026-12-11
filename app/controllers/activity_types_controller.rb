@@ -41,6 +41,6 @@ class ActivityTypesController < ApplicationController
     end
 
     def activity_type_params
-      params.require(:activity_type).permit(:name, :color, :icon)
+      params.require(:activity_type).permit(:name, :color, :icon, :counts_toward_goal)
     end
 end

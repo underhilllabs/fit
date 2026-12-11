@@ -32,6 +32,13 @@
     </div>
 
     <div class="field">
+      <%= form.label :counts_toward_goal do %>
+        <%= form.check_box :counts_toward_goal %>
+        Counts toward weekly goal
+      <% end %>
+    </div>
+
+    <div class="field">
       <span class="field-label">Preview</span>
       <span class="activity-chip" data-color-picker-target="preview"
             style="background-color: <%= @activity_type.color %>;">
