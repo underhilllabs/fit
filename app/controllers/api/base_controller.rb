@@ -6,7 +6,9 @@ class Api::BaseController < ActionController::API
 
   private
     def authenticate
-      token = request.authorization.to_s[/\ABearer (\S+)\z/, 1]
+      # A reverse proxy may reserve Authorization for HTTP Basic.
+      token = request.headers["X-Fitly-Token"].presence ||
+        request.authorization.to_s[/\ABearer (\S+)\z/, 1]
       Current.session = Session.find_signed(token, purpose: :android) if token
       head :unauthorized unless Current.session
     end
