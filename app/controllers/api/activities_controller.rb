@@ -5,7 +5,7 @@ class Api::ActivitiesController < Api::BaseController
     render json: {
       goal: user.weekly_minutes_goal,
       minimum: user.weekly_minutes_minimum,
-      types: user.activity_types.as_json(only: %i[ id name color icon ]),
+      types: user.activity_types.as_json(only: %i[ id name color icon counts_toward_goal ]),
       activities: user.activities.performed_between(week).recent_first.as_json(
         only: %i[ id activity_type_id performed_on duration_minutes distance distance_unit notes ]
       )
